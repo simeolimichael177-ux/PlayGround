@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#080d12">
+  <title>AFTERLIGHT — The city that vanished</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Afterlight game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Afterlight home"><span class="brand-mark">A</span><span>AFTERLIGHT</span><i>FIELD OPERATION 01</i></a>
+      <div class="top-right"><span class="weather"><b class="weather-icon">☂</b><span id="weather-label">ACID RAIN</span></span><span class="clock"><span class="live-dot"></span><span id="clock">23:47</span></span><button id="pause-btn" class="icon-btn" aria-label="Pause">Ⅱ</button></div>
+    </header>
+    <section class="mission-card">
+      <div class="eyebrow"><span class="eyebrow-line"></span> ACTIVE OBJECTIVE</div>
+      <h1 id="objective-title">Find the signal</h1>
+      <p id="objective-copy">Follow the emergency beacon into the drowned district.</p>
+      <div class="objective-progress"><span id="progress-label">0 / 1</span><div class="progress-track"><i id="progress-fill"></i></div></div>
+    </section>
+    <section class="status-card">
+      <div class="status-head"><span>VITALS</span><span class="status-sub">FIELD CONDITION</span></div>
+      <div class="stat-row"><span class="stat-icon heart">♥</span><div class="stat-meta"><div class="stat-label"><span>HEALTH</span><span id="health-num">100</span></div><div class="bar"><i id="health-bar"></i></div></div></div>
+      <div class="stat-row"><span class="stat-icon bolt">ϟ</span><div class="stat-meta"><div class="stat-label"><span>STAMINA</span><span id="stamina-num">100</span></div><div class="bar stamina"><i id="stamina-bar"></i></div></div></div>
+      <div class="inventory-line"><span>PACK</span><span><b id="scrap-count">0</b> SCRAP&nbsp; · &nbsp;<b id="fuse-count">0</b> FUSES</span></div>
+    </section>
+    <section class="map-card"><div class="map-heading"><span>SECTOR 09</span><span class="map-coords" id="coords">N 04° · E 12°</span></div><canvas id="minimap" width="160" height="112"></canvas><div class="map-foot"><span class="map-dot"></span> YOUR POSITION <span class="map-north">N ↑</span></div></section>
+    <div class="location-label"><span class="location-pin">⌖</span><div><b id="location-name">THE DROWNED WARD</b><small>ABANDONED 11 YEARS</small></div></div>
+    <div class="interaction-hint" id="interact-hint"><kbd>E</kbd><span>INTERACT</span></div>
+    <div class="toast" id="toast"></div>
+    <aside class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><i></i><kbd>E</kbd><span>INTERACT</span><i></i><kbd>SPACE</kbd><span>STRIKE</span></aside>
+    <div class="touch-controls" id="touch-controls"><div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div><div class="touch-actions"><button id="touch-interact">E<br><small>USE</small></button><button id="touch-attack">✦<br><small>STRIKE</small></button></div></div>
+    <div id="start-screen" class="screen-layer">
+      <div class="start-content"><div class="start-kicker"><span class="live-dot"></span> TRANSMISSION RECEIVED · 02:14 AGO</div><div class="title-word">AFTER<span>LIGHT</span></div><div class="title-rule"></div><p class="subtitle">THE CITY THAT<br><em>VANISHED</em></p><p class="start-copy">Eleven years ago, everyone in Vesper disappeared in a single night.<br>Tonight, someone is transmitting from the dead zone.</p><button id="start-btn" class="primary-btn"><span>BEGIN EXPEDITION</span><b>→</b></button><div class="start-meta"><span>WASD TO MOVE</span><span>·</span><span>E TO INTERACT</span><span>·</span><span>SPACE TO FIGHT</span></div></div>
+      <div class="start-coords">VESPER CITY <span>·</span> RESTRICTED ZONE<br><small>LAT 41° 24' 12.2" N &nbsp; LONG 2° 10' 26.5" E</small></div>
+      <div class="start-bottom"><span>CHAPTER 01</span><span>THE LAST SIGNAL</span><span>BUILD 09.17.2041</span></div>
+    </div>
+    <div class="modal-layer hidden" id="puzzle-modal"><div class="modal-card"><button class="modal-close" data-close>×</button><div class="eyebrow">FIELD TERMINAL · RELAY 09</div><h2>Restore the signal</h2><p>The terminal is locked behind a three-tone sequence.<br>Someone scratched a clue into the casing: <em>“Where the sun sets, the river remembers.”</em></p><div class="cipher-note">NORTH → 1 &nbsp; / &nbsp; EAST → 2 &nbsp; / &nbsp; SOUTH → 3 &nbsp; / &nbsp; WEST → 4</div><div class="sequence" id="sequence"><span>—</span><span>—</span><span>—</span></div><div class="tone-buttons"><button data-tone="1">N <small>NORTH</small></button><button data-tone="2">E <small>EAST</small></button><button data-tone="3">S <small>SOUTH</small></button><button data-tone="4">W <small>WEST</small></button></div><button class="primary-btn submit-code" id="submit-code"><span>ENTER SEQUENCE</span><b>↗</b></button><p class="modal-feedback" id="puzzle-feedback"></p></div></div>
+    <div class="modal-layer hidden" id="journal-modal"><div class="modal-card journal"><button class="modal-close" data-close>×</button><div class="eyebrow">VESPER ARCHIVE · RECOVERED LOG</div><h2>What happened here?</h2><p id="journal-text">The rain hasn't stopped for eleven years. Neither have the lights.</p><div class="journal-entry"><span>FIELD NOTE 001 — M. VALE</span><p>“The city didn't empty. The people were taken out of it. I found the first mark beneath the station — the same spiral that kept showing up on the missing posters. If the signal is real, it knows what happened to my sister.”</p></div><button class="primary-btn" data-close><span>RETURN TO THE CITY</span><b>→</b></button></div></div>
+    <div class="pause-screen hidden" id="pause-screen"><div class="pause-panel"><div class="eyebrow">EXPEDITION PAUSED</div><h2>Catch your breath.</h2><p>The rain keeps falling. The city keeps listening.</p><button id="resume-btn" class="primary-btn"><span>RESUME EXPEDITION</span><b>→</b></button><div class="pause-tip">TIP: Hold SHIFT while moving to sprint. Watch your stamina.</div></div></div>
+    <div class="chapter-banner" id="chapter-banner"><span>CHAPTER 01</span><b>THE LAST SIGNAL</b></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
